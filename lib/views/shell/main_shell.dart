@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:pengelola_tugas_kuliah/viewmodels/theme_viewmodel.dart';
-// Saat Fase 2 (semua PR di-merge), aktifkan 3 import di bawah:
-// import 'package:pengelola_tugas_kuliah/views/dashboard/dashboard_screen.dart';
-// import 'package:pengelola_tugas_kuliah/views/tasks/task_list_screen.dart';
-// import 'package:pengelola_tugas_kuliah/views/courses/course_list_screen.dart';
+import 'package:pengelola_tugas_kuliah/views/tasks/task_list_screen.dart';
+import 'package:pengelola_tugas_kuliah/views/courses/course_list_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -25,14 +23,12 @@ class _MainShellState extends State<MainShell> {
     final themeVm = context.watch<ThemeViewModel>();
     const titles = ['Ringkasan', 'Daftar Tugas', 'Mata Kuliah'];
 
-    // Saat Fase 2, ganti 3 Center(...) di bawah dengan:
-    // DashboardScreen(onOpenTasksTab: () => _goToTab(1)),
-    // const TaskListScreen(),
-    // const CourseListScreen(),
     final pages = [
-      const Center(child: Text("Tab Ringkasan (Peran 5 - Fa'izal)")),
-      const Center(child: Text('Tab Daftar Tugas (Peran 4 - Keysya)')),
-      const Center(child: Text('Tab Mata Kuliah (Peran 3 - Sandy)')),
+      const Center(
+        child: Text('Tab Ringkasan (Peran 5)'),
+      ),
+      const TaskListScreen(),
+      const CourseListScreen(),
     ];
 
     return Scaffold(
@@ -41,12 +37,17 @@ class _MainShellState extends State<MainShell> {
         actions: [
           IconButton(
             tooltip: themeVm.isDark ? 'Mode Terang' : 'Mode Gelap',
-            icon: Icon(themeVm.isDark ? Icons.light_mode : Icons.dark_mode),
+            icon: Icon(
+              themeVm.isDark ? Icons.light_mode : Icons.dark_mode,
+            ),
             onPressed: themeVm.toggleTheme,
           ),
         ],
       ),
-      body: IndexedStack(index: _index, children: pages),
+      body: IndexedStack(
+        index: _index,
+        children: pages,
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: _goToTab,
