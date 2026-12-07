@@ -1,17 +1,60 @@
-# pengelola_tugas_kuliah
+# Pengelola Tugas Kuliah (Flutter Offline — Pilihan B)
 
-A new Flutter project.
+Aplikasi Flutter 100% offline untuk membantu mahasiswa mengelola mata kuliah,
+memantau tenggat tugas, menyaring tugas per mata kuliah/status, dan menandai
+tugas yang melewati tenggat serta belum selesai.
 
-## Getting Started
+## Cara Menjalankan Proyek & Pengujian
+```bash
+flutter pub get
+flutter run
+flutter test
+```
 
-This project is a starting point for a Flutter application.
+## Arsitektur (MVVM Berlapis)
+- `lib/views/` — Menampilkan state & meneruskan aksi pengguna.
+- `lib/viewmodels/` — State management (`Provider` + `ChangeNotifier`)
+  dengan 4 state (`loading`, `empty`, `success`, `error`).
+- `lib/data/repositories/` — Query filter & penjagaan integritas relasi.
+- `lib/data/database/` — `DatabaseHelper` (`sqflite`, `foreign_keys = ON`).
 
-A few resources to get you started if this is your first Flutter project:
+### Diagram Alur Data (Simpan Tugas -> Daftar & Ringkasan Terbarui)
+```mermaid
+flowchart LR
+  V["View (TaskFormScreen)"] -->|"1. saveTask()"| VM["TaskViewModel"]
+  VM -->|"2. insert()"| R["SqliteTaskRepository"]
+  R -->|"3. INSERT SQL"| DB[("SQLite lokal")]
+  DB -->|"4. Query ulang"| R
+  R -->|"5. List terbaru"| VM
+  VM -->|"6. notifyListeners()"| UI["TaskList & Dashboard"]
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Skema Tabel SQLite & Relasi
+```mermaid
+erDiagram
+  COURSES ||--o{ TASKS : "ON DELETE RESTRICT"
+  COURSES {
+    INTEGER id PK
+    TEXT code UNIQUE
+    TEXT name
+    TEXT lecturer
+    INTEGER color_value
+  }
+  TASKS {
+    INTEGER id PK
+    INTEGER course_id FK
+    TEXT title
+    TEXT description
+    TEXT deadline
+    TEXT status
+  }
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Hasil Uji Manual
+| No | Skenario Uji | Kondisi | Hasil |
+| :-: | :--- | :--- | :-: |
+| 1 | CRUD Mata Kuliah | Mode Pesawat | Lulus |
+| 2 | CRUD Tugas & update ringkasan | Mode Pesawat | Lulus |
+| 3 | Hapus Matkul masih punya tugas (ditolak) | Mode Pesawat | Lulus |
+| 4 | Tugas lewat tenggat & belum selesai | Mode Pesawat | Lulus |
+| 5 | Force close & buka ulang (persistensi) | Mode Pesawat | Lulus |
