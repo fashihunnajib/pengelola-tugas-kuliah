@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:pengelola_tugas_kuliah/viewmodels/theme_viewmodel.dart';
-import 'package:pengelola_tugas_kuliah/views/tasks/task_list_screen.dart';
 import 'package:pengelola_tugas_kuliah/views/courses/course_list_screen.dart';
+import 'package:pengelola_tugas_kuliah/views/dashboard/dashboard_screen.dart';
+import 'package:pengelola_tugas_kuliah/views/tasks/task_list_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -24,9 +25,7 @@ class _MainShellState extends State<MainShell> {
     const titles = ['Ringkasan', 'Daftar Tugas', 'Mata Kuliah'];
 
     final pages = [
-      const Center(
-        child: Text('Tab Ringkasan (Peran 5)'),
-      ),
+      DashboardScreen(onOpenTasksTab: () => _goToTab(1)),
       const TaskListScreen(),
       const CourseListScreen(),
     ];

@@ -35,7 +35,7 @@ class CourseCard extends StatelessWidget {
             course.code,
             if (course.lecturer.isNotEmpty) course.lecturer,
             '${course.taskCount} tugas',
-          ].join(' â€¢ '),
+          ].join(' • '),
         ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,

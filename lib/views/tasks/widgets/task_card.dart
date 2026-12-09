@@ -28,6 +28,15 @@ class TaskCard extends StatelessWidget {
     };
 
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: isOverdue
+            ? BorderSide(
+                color: Theme.of(context).colorScheme.error,
+                width: 1.5,
+              )
+            : BorderSide.none,
+      ),
       child: ListTile(
         leading: Checkbox(
           value: isDone,

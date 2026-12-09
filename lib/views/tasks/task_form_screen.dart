@@ -119,6 +119,9 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
       );
       return;
     }
+    
+    await context.read<CourseViewModel>().loadCourses();
+    if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
