@@ -35,7 +35,7 @@ erDiagram
   COURSES ||--o{ TASKS : "ON DELETE RESTRICT"
   COURSES {
     INTEGER id PK
-    TEXT code UNIQUE
+    TEXT code UK "UNIQUE"
     TEXT name
     TEXT lecturer
     INTEGER color_value
