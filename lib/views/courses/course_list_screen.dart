@@ -95,7 +95,7 @@ class CourseListScreen extends StatelessWidget {
         return ListView.separated(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
           itemCount: vm.courses.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 8),
+          separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (context, index) {
             final course = vm.courses[index];
             return CourseCard(

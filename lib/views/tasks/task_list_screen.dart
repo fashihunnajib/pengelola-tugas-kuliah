@@ -62,8 +62,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
     if (!ok || !context.mounted) return;
 
     final error = await context.read<TaskViewModel>().deleteTask(task.id!);
-
     if (!context.mounted) return;
+
+    if (error == null) {
+      await context.read<CourseViewModel>().loadCourses();
+      if (!context.mounted) return;
+    }
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -122,7 +126,10 @@ class _TaskListScreenState extends State<TaskListScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: DropdownButtonFormField<int?>(
-        initialValue: vm.selectedCourseId,
+        key: ValueKey(vm.selectedCourseId),
+        initialValue: courses.any((c) => c.id == vm.selectedCourseId)
+            ? vm.selectedCourseId
+            : null,
         decoration: const InputDecoration(
           labelText: 'Filter Mata Kuliah',
           border: OutlineInputBorder(),
@@ -161,7 +168,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
             children: [
               ChoiceChip(
                 label: const Text('Semua'),
-                selected: vm.selectedStatus == null,
+                selected: vm.selectedStatus == null && !vm.onlyOverdue,
                 onSelected: (_) => vm.setStatusFilter(null),
               ),
               ...TaskStatus.values.map((status) {
