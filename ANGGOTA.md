@@ -2,7 +2,7 @@
 
 - **Nama Produk**: Pengelola Tugas Kuliah
 - **Pilihan Produk**: B
-- **Kelas**: 3E TRPL
+- **Kelas**: TRPL 2E
 
 | No | Nama Lengkap | NIM | Branch | Peran & Kontribusi |
 | :-: | :--- | :--- | :--- | :--- |
